@@ -1,14 +1,6 @@
 ---
 name: arc-ceb
-description: >
-  Deterministic residual-issue enumerator for ARC process-control (ARC-CEB-1.0).
-  Use when working in donaldtuttle/ARC-CEB-1.0, applying ARC-CEB, enumerating
-  R1–R8 defects, freezing an ARC Control Record, hashing a CandidateSet,
-  scoring Ψmeta (P, M, G), deciding NEXT_PROMPT vs CHAIN_COMPLETE, running the
-  24-case conformance suite, isolating blind scorers, or guarding a locked
-  release. Do not invent defect classes. Do not reread prose to notice issues.
-  Do not give CASE_MATRIX.md to blind scorers. Canonical weight: none.
-  Status: DEVELOP · LOCKED_NOT_EXECUTED.
+description: "Use ARC-CEB to freeze a typed ARC Control Record, enumerate R1–R8 defects, hash the CandidateSet, or review scorer isolation and conformance under the locked ARC-CEB-1.0 protocol."
 license: MIT
 metadata:
   short-description: "ARC-CEB-1.0: freeze the record, enumerate R1–R8, hash the CandidateSet"

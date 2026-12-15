@@ -1,52 +1,59 @@
-# Install (model-agnostic)
+# Install ARC-CEB
 
-This pack follows the [Agent Skills](https://agentskills.io/specification)
-open standard. One folder. One `SKILL.md`. Works anywhere the spec is
-implemented.
+Use the complete [portable folder](https://github.com/donaldtuttle/ARC-CEB-1.0/tree/main/skills/arc-ceb). Keep the folder name `arc-ceb` and the relative paths intact. The root copy of `SKILL.md` uses links meant for the repository.
 
-Folder must be named `arc-ceb` to match the YAML `name` field.
+The [archive builder](https://github.com/donaldtuttle/ARC-CEB-1.0#build-the-skill-archive) creates `dist/arc-ceb.zip` and an identical `.skill` file. Extract either one to get these nine files.
 
-```
+```text
 arc-ceb/
-├── SKILL.md
-├── agents/
-│   └── openai.yaml
-└── references/
-    ├── r1-r8.md
-    ├── control-record.md
-    ├── enumeration.md
-    ├── scoring.md
-    ├── conformance.md
-    ├── repo-hygiene.md
-    └── install.md
+  SKILL.md
+  agents/openai.yaml
+  references/conformance.md
+  references/control-record.md
+  references/enumeration.md
+  references/install.md
+  references/r1-r8.md
+  references/repo-hygiene.md
+  references/scoring.md
 ```
 
-The repository also keeps a root `SKILL.md` as the public contract. The two
-files are the same 1.0 protocol skill; the portable pack adds references
-and host chrome.
+Use this pack for protocol work. Keep the [locked release](https://github.com/donaldtuttle/ARC-CEB-1.0/releases/tag/v1.0-LOCKED_NOT_EXECUTED) separate. A blind scorer should receive only the designated scorer packet, in a session without access to the skill, the case matrix or implementation materials.
+
+## ChatGPT and Codex
+
+1. In ChatGPT, open **Plugins → Skills → Add → Upload from your computer**. [Skill access](https://help.openai.com/en/articles/20001066-skills-in-chatgpt) depends on your account and workspace.
+2. Choose `arc-ceb.zip` if the picker accepts ZIPs. Otherwise use **Create with chat**, attach the extracted instructions and all seven references, and ask ChatGPT to create `arc-ceb` with those paths intact. Review the result before installing.
+3. In a new chat, type `@` and select **ARC-CEB-1.0** or `arc-ceb`. Run the [reference check](#check-the-installation).
+
+For [Codex](https://learn.chatgpt.com/docs/build-skills), copy the entire `arc-ceb/` folder into `~/.agents/skills/` for personal use or `.agents/skills/` in the project. Keep the bundled `agents/openai.yaml`. Type `$arc-ceb` before your request.
 
 ## Claude
 
-- **Claude.ai Skills:** Settings → Capabilities → Skills → Upload the `arc-ceb` folder (or zip).
-- **Claude Code:** copy the folder to `~/.claude/skills/arc-ceb/` (user) or `.claude/skills/arc-ceb/` (repo).
-- **Claude Projects:** attach `SKILL.md` as project knowledge and add: “Obey SKILL.md as ground truth. Do not invent R1–R8 classes. Do not reread prose to notice issues. Do not give CASE_MATRIX.md to blind scorers.”
+1. In Claude.ai, enable **Create and edit files** (also called **Code execution and file creation**) under **Settings → Capabilities**. A managed workspace may require administrator access.
+2. Open [Plugins](https://claude.ai/plugins) → **Add → Upload plugin**. If your sidebar still shows **Customize**, go to **Customize → Skills → + → Create skill → Upload a skill**.
+3. Select `dist/arc-ceb.zip`, enable the skill and ask Claude to use ARC-CEB in a fresh chat. See [Anthropic’s upload guide](https://support.claude.com/en/articles/12512180-use-skills-in-claude).
 
-## ChatGPT
+For [Claude Code](https://code.claude.com/docs/en/skills), check `/skills` first in case Claude.ai already synced the skill. To install locally, copy `arc-ceb/` into `~/.claude/skills/` or the project’s `.claude/skills/`. Invoke it with `/arc-ceb`.
 
-- **Native Skills:** upload the same folder. ChatGPT reads `name` + `description`, then loads `SKILL.md` when the task matches. UI chrome lives in `agents/openai.yaml`.
-- **Codex:** copy to `$HOME/.agents/skills/arc-ceb/` or `$REPO_ROOT/.agents/skills/arc-ceb/`. Invoke with `$arc-ceb`.
-- **Custom GPT / Project (fallback):** paste the full `SKILL.md` into Instructions and prepend: “This SKILL.md is canonical for ARC-CEB-1.0. Follow the firewall.”
+## Grok
 
-## Cursor / Grok / other agents
+1. In a Grok chat, attach the extracted `SKILL.md` and the seven files in `references/`. Ask Grok to [create a reusable skill](https://grok.com/news/grok-skills) named `arc-ceb` and preserve the reference paths.
+2. Review the result in [Grok Skills](https://grok.com/skills). Try the [reference check](#check-the-installation) in a new chat. If your interface cannot preserve the files, use the folder installation below.
 
-Drop the folder into that product’s skills directory. Do not rewrite classes
-for the host. Implicit invocation is enabled because the description is
-narrow (ARC-CEB, R1–R8, CandidateSet, NEXT_PROMPT). If a host fires this
-skill on unrelated code review, tighten the description rather than
-inventing a ninth class.
+For the [Grok Build terminal](https://docs.grok.com/build/features/skills-plugins-marketplaces), look in `/skills` for an existing copy. If needed, copy `arc-ceb/` into `~/.grok/skills/` for personal use or `.grok/skills/` for one project. Start a new session and use `/arc-ceb`.
+
+## Cursor and other clients
+
+For clients that support the [Agent Skills format](https://agentskills.io/specification), copy the whole folder into the client’s skills directory. In a project that only supports attachments, include the instructions and seven references and ask the assistant to use them for that project. This fallback requires checking reference access in each new context.
+
+## Check the installation
+
+Ask the assistant to open a specific reference.
+
+> Use ARC-CEB. Open `references/control-record.md` and report the heading directly after “Invariants.” If you cannot read the file, say so. Do not enumerate or score a case.
+
+Compare the reply with [the reference](control-record.md). Inspect the installed files or the host’s file access log if available. A correct reply alone cannot prove automatic activation or protocol conformance. If the reference is missing, check that the folder contains `arc-ceb/references/` beside `arc-ceb/SKILL.md`.
 
 ## Pairing with QOFT
 
-The QOFT / QOSMOS skill is methodological provenance only. Load it when the
-task is about Ξ, ψ, ⊕, or QOSMOS ticks. Do not fold glyph operators into
-ARC-CEB enumeration. Canonical weight of ARC-CEB-1.0 remains none.
+QOFT provides methodological background only. ARC-CEB has no QOFT runtime dependency. Keep QOFT operators outside the R1–R8 rules. Canonical weight remains none.

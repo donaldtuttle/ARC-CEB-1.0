@@ -7,22 +7,39 @@
 
 > **Freeze the record. Enumerate the boundary. Hash the result.**
 
-ARC-CEB-1.0 is a deterministic conformance protocol for deciding whether an ARC-controlled answer contains a residual issue that justifies one more prompt. Instead of asking a model to reread prose and freely notice possible defects, it enumerates a closed R1-R8 defect boundary from a frozen typed record, hashes the resulting candidate set, and then gives independent scorers a fixed object to evaluate.
+When two reviewers disagree, did they find different problems, or did they judge the same problem differently? ARC-CEB fixes the list of issues before scoring so you can tell those disagreements apart.
 
-The current release is **locked but not executed**. The packages and preregistration are frozen; independent replication and scorer runs remain pending. No final ARC conformance claim has been made.
+The current release is **locked but not executed**. The conformance suite, scorer packet and preregistration are frozen. Independent replication and scorer runs remain pending. No final ARC conformance claim has been made.
+
+## Install ARC-CEB
+
+| Platform | Install | Run it |
+|---|---|---|
+| [ChatGPT](skills/arc-ceb/references/install.md#chatgpt-and-codex) (OpenAI) | Open [Skills](https://chatgpt.com/skills) → **Add** to upload the pack or create it from the extracted files. | Type `@` and choose **ARC-CEB-1.0**. In Codex, use `$arc-ceb`. |
+| [Claude](skills/arc-ceb/references/install.md#claude) (Anthropic) | [Build the ZIP](#build-the-skill-archive), then open [Plugins](https://claude.ai/plugins) → **Add → Upload plugin**. | Enable ARC-CEB and ask for it by name. In Claude Code, use `/arc-ceb`. |
+| [Grok](skills/arc-ceb/references/install.md#grok) (xAI) | Create a [Grok skill](https://grok.com/skills) from the instructions and references, or copy the folder into `~/.grok/skills/` for Grok Build. | Ask for ARC-CEB by name. In Grok Build, use `/arc-ceb`. |
+
+The [installation guide](skills/arc-ceb/references/install.md) covers web uploads, local folders and a quick check for missing references. Account permissions and supported upload formats vary by platform.
+
+### Build the skill archive
+
+[Download the source ZIP](https://github.com/donaldtuttle/ARC-CEB-1.0/archive/refs/heads/main.zip) and extract it, or clone the repository. In the folder containing `scripts/`, run the [builder](scripts/build_claude_skill.py) with Python 3. On Windows, you can use `py` in place of `python`.
+
+```sh
+python scripts/build_claude_skill.py
+```
+
+Upload **`dist/arc-ceb.zip`** to Claude. The builder also writes the same bytes to `dist/arc-ceb.skill`. Each contains one `arc-ceb/` folder with `SKILL.md`, `agents/openai.yaml` and all seven reference files. For a local install, copy [that folder](skills/arc-ceb/) directly.
+
+**Keep the research files separate.** The [locked release](#download-the-locked-release) contains the conformance suite and blind scorer packet. Never give the repository, case matrix or agent skill to blind scorers. Use only the designated scorer packet for blind scoring.
 
 ## What is this?
 
-A frozen protocol for listing a defined set of reasoning defects from a
-structured record before deciding whether another prompt is worthwhile.
+ARC-CEB-1.0 defines how to identify issues that could justify another prompt. It starts from a frozen record of the answer, checks the eight declared defect classes (R1–R8), then hashes the ordered list of candidates before independent scorers evaluate it.
 
 ## Why care?
 
-Two reviewers can disagree because they noticed different issues, even before
-they disagree about severity. This protocol separates those problems: first
-fix the candidate list, then compare judgments about it. Its release remains
-locked but not executed; reproducibility and scorer agreement are questions
-for the registered evaluation.
+Suppose two reviewers rate an answer differently. One noticed an undefined term and the other missed it. Giving both reviewers the same candidate list lets you compare their judgments about that term. The registered study will test whether independent implementations produce the same list and how often scorers agree.
 
 ## Try this
 
@@ -32,7 +49,6 @@ where an undefined term in a headline claim belongs and what record fields
 the enumerator requires. This is an orientation exercise, not a scored trial.
 Keep expected case answers away from anyone assigned to blind scoring.
 
-
 ## Start here
 
 | Goal | Open |
@@ -40,7 +56,7 @@ Keep expected case answers away from anyone assigned to blind scoring.
 | Understand the protocol | [`docs/ARC-CEB-1.0-SPEC.md`](docs/ARC-CEB-1.0-SPEC.md) |
 | Inspect the preregistered test | [`docs/PREREGISTRATION.md`](docs/PREREGISTRATION.md) |
 | Review all 24 expected cases | [`docs/CASE_MATRIX.md`](docs/CASE_MATRIX.md) |
-| Load the agent skill | [`SKILL.md`](SKILL.md) · [`skills/arc-ceb/`](skills/arc-ceb/) |
+| Install the agent skill | [Platform comparison](#install-arc-ceb) · [Step-by-step guide](skills/arc-ceb/references/install.md) |
 | Download the frozen packages | [`v1.0-LOCKED_NOT_EXECUTED`](https://github.com/donaldtuttle/ARC-CEB-1.0/releases/tag/v1.0-LOCKED_NOT_EXECUTED) |
 | Verify the release pins | [`release/HASHES.md`](release/HASHES.md) |
 
@@ -48,13 +64,15 @@ Keep expected case answers away from anyone assigned to blind scoring.
 
 ## Agent skill
 
-`SKILL.md` is the agent-facing contract for ARC-CEB-1.0. It tells Claude, ChatGPT, Codex, Cursor, Grok, and any [agentskills.io](https://agentskills.io) host to freeze the record, enumerate R1–R8, hash the CandidateSet, and refuse free-form audits.
+The [root SKILL.md](SKILL.md) describes the public contract. The [portable copy](skills/arc-ceb/SKILL.md) resolves its links within the installed folder. Both describe the same protocol. Keep the folder name `arc-ceb` so it matches the skill name.
 
-The portable pack is [`skills/arc-ceb/`](skills/arc-ceb/SKILL.md). Folder name must match the YAML `name` field `arc-ceb`. Canonical weight remains none. The skill does not execute the locked suite and is not `Enum_CEB_1`.
+The skill guides an assistant through the R1–R8 rules. It does not implement `Enum_CEB_1`, execute the locked suite or establish conformance. See [what the skill covers](docs/agent-skill.md).
 
-Authority boundary: [`docs/agent-skill.md`](docs/agent-skill.md). Install notes: [`skills/arc-ceb/references/install.md`](skills/arc-ceb/references/install.md).
+To verify the archive layout, file contents and descriptions offline, run the [packaging tests](tests/test_skill_package.py).
 
-This is editorial packaging. It does not alter tagged release bytes, `LOCK.json`, or the published ZIP hashes.
+```sh
+python -m unittest discover -s tests -v
+```
 
 ## Why ARC-CEB exists
 
@@ -215,7 +233,9 @@ It would **not** establish that:
 |---|---|
 | [`README.md`](README.md) | Plain-language front door, status, downloads, and execution path |
 | [`SKILL.md`](SKILL.md) | Agent skill contract: freeze, enumerate R1–R8, hash |
-| [`skills/arc-ceb/`](skills/arc-ceb/SKILL.md) | Portable agentskills.io pack |
+| [`skills/arc-ceb/`](skills/arc-ceb/) | Portable skill with seven reference files and OpenAI metadata |
+| [`scripts/build_claude_skill.py`](scripts/build_claude_skill.py) | Build the installable skill ZIP |
+| [`tests/test_skill_package.py`](tests/test_skill_package.py) | Offline checks for packaging only |
 | [`docs/ARC-CEB-1.0-SPEC.md`](docs/ARC-CEB-1.0-SPEC.md) | Protocol specification and deterministic boundary |
 | [`docs/PREREGISTRATION.md`](docs/PREREGISTRATION.md) | Frozen suite design, gates, and claim boundary |
 | [`docs/CASE_MATRIX.md`](docs/CASE_MATRIX.md) | Expected category, trigger coverage, candidate count, and terminal action for all 24 cases |
