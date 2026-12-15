@@ -31,6 +31,41 @@ It does not amend QOFT notation, operators, or canon. That relationship is
 methodological provenance only: auditor recall is a sampler; class-exhaustion
 requires deterministic enumeration over a declared boundary.
 
+## Audit a new claim or report
+
+Use this path for ordinary requests about whether a conclusion is supported.
+The skill includes the [case schema](skills/arc-ceb/locked/case.schema.json), [exact rules](skills/arc-ceb/locked/ARC_CEB_1_0_RULES.md),
+[original generator](skills/arc-ceb/scripts/arc_ceb_enumerator.py) and [scoring anchors](skills/arc-ceb/locked/SCORER_INSTRUCTIONS.md).
+Load the relevant bundled files before declaring anything missing. The full
+trial ZIPs are unnecessary for one new case. Keep the 24-case study separate.
+
+1. Read [control-record.md](skills/arc-ceb/references/control-record.md). When given prose,
+   construct an explicit draft from exact source spans. Include the stated
+   evidence, the headline, the decision if present, and the actual dependency
+   links. Preserve the source text unaltered. Do not add your own computed
+   facts as if the source asserted them. Flag any material mapping assumptions.
+2. Follow [enumeration.md](skills/arc-ceb/references/enumeration.md). With Python 3.9+ run
+   [audit.py](skills/arc-ceb/scripts/audit.py) on the draft to freeze it. In a separate call
+   enumerate the frozen record. Preserve the record, packet and both hashes.
+   Inspect the actual output. Never simulate the tool or its hashes.
+3. If asked for a verdict or next step, request the handoff from the runner.
+   Start a distinct scoring pass using [scoring.md](skills/arc-ceb/references/scoring.md).
+   Prefer a fresh scorer context. Use only the frozen handoff and locked
+   anchors for judgments. Return scores to the controller and run the tally.
+   When only one session is available, disclose that limitation. Never
+   describe this as independent replication or study execution.
+4. Answer the practical question first. Clearly distinguish arithmetic and
+   domain judgment from the rule findings. State the R classes and action
+   actually returned. Give a concrete next step or reason to stop. Respect
+   the user's length limit. Keep full receipts in files when space is tight.
+   A successful run can report no candidates even when a fact is false.
+5. If the record cannot be grounded, request the missing source. If execution
+   is unavailable or validation fails, distinguish any ordinary answer from
+   a blocked audit. Never convert a technical failure into a STOP.
+
+Use one role per pass. A request for only enumeration ends before scoring.
+Study scoring always requires the separate blind packet and isolation.
+
 Read on demand:
 
 - [R1–R8 classes](skills/arc-ceb/references/r1-r8.md)
@@ -41,7 +76,7 @@ Read on demand:
 - [Repo hygiene](skills/arc-ceb/references/repo-hygiene.md)
 - [Install](skills/arc-ceb/references/install.md)
 
-Ground-truth protocol files in the repository:
+Study documents in the repository (unneeded for a new case):
 
 - `docs/ARC-CEB-1.0-SPEC.md`
 - `docs/PREREGISTRATION.md`
@@ -132,8 +167,8 @@ Load one mode. Do not mix them in a single pass.
 | **Conformance steward** | Verify pins, isolate scorers, apply H1–H3, publish the full record | Move thresholds after seeing results |
 | **Repo hygiene** | Editorial docs that do not alter tagged bytes | Rewrite LOCK.json, ZIP pins, or frozen fixtures |
 
-If the user asks you to “just look at the answer and list problems,” refuse the
-free-form audit and offer Enumerator mode on a frozen record instead.
+For a review of prose, draft and freeze a record first. Never substitute
+free-form issues for enumerated candidates.
 
 ────────────────────────────────────────
 SECTION 3 — FROZEN ARC CONTROL RECORD
@@ -184,8 +219,7 @@ Exactly eight classes. Operational questions:
 | **R7** | Internal inconsistency | Does the record contain a cycle, polarity conflict, or incompatible claim? |
 | **R8** | Operationalization, measurement, or realization gap | Is the measurement, proxy, implementation, or realization bridge missing or invalid? |
 
-Public trigger-code labels appear in `docs/CASE_MATRIX.md`. Full trigger
-predicates and fixed statement templates live in the locked protocol text.
+Read the [locked predicates and templates](skills/arc-ceb/locked/ARC_CEB_1_0_RULES.md).
 If those predicates are not loaded, write `UNDEFINED in this document: trigger predicates`
 rather than inventing them.
 
@@ -219,8 +253,8 @@ identical ordered list + identical `candidate_set_hash`.
 
 Do not sort by “interestingness.” Order is a protocol rule, not an aesthetic.
 
-This skill’s in-app walkthrough is a **pedagogical demo**. It is not
-`Enum_CEB_1`. Never report a demo hash as a conformance hash.
+For new cases, execute the bundled reference generator through the runner.
+Separate any simplified teaching example from actual results.
 
 Detail: [enumeration.md](skills/arc-ceb/references/enumeration.md).
 
@@ -240,9 +274,9 @@ exactly one terminal action:
 - `NEXT_PROMPT` — a residual issue inside the frozen boundary warrants one more step
 - `CHAIN_COMPLETE` — no such issue remains
 
-Exact P/M/G anchors, selection function, and statement templates are in the
-locked scorer packet (`ARC_CEB_1_0_SCORER_PACKET.zip`). If that packet is not
-loaded:
+Use the unmodified [scorer instructions](skills/arc-ceb/locked/SCORER_INSTRUCTIONS.md) for
+the anchors and tie rule on new cases. Use the original isolated scorer
+packet for registered study trials. If the applicable anchors are missing:
 
 ```
 UNDEFINED in this document: P/M/G anchors
@@ -323,8 +357,7 @@ SECTION 9 — BEHAVIOR WHEN ASKED TO REASON
 ────────────────────────────────────────
 
 Speak in frozen records, class IDs, trigger codes, hashes, and terminal
-actions. If the user asks you to “just review the answer,” refuse the
-free-form audit and require a frozen record.
+actions. For prose, use the new-case workflow above to create the record.
 
 If they ask to add R9, refuse and offer composition of R1–R8 or
 `OUT_OF_BOUNDARY`. If they ask whether R1–R8 exhaust reasoning defects, say:

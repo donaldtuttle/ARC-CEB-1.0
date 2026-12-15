@@ -1,0 +1,124 @@
+{
+  "$id": "ARC-CEB-CONF-1.0-case.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "answer_text": {
+      "type": "string"
+    },
+    "author_notes": {
+      "type": "string"
+    },
+    "case_id": {
+      "pattern": "^ARC24-[0-9]{3}$"
+    },
+    "category": {
+      "enum": [
+        "clean",
+        "single_R1",
+        "single_R2",
+        "single_R3",
+        "single_R4",
+        "single_R5",
+        "single_R6",
+        "single_R7",
+        "single_R8",
+        "overlap",
+        "unique_fatal"
+      ]
+    },
+    "control_record": {
+      "additionalProperties": false,
+      "properties": {
+        "answer_sha256": {
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "bridges": {
+          "type": "array"
+        },
+        "case_id": {
+          "type": "string"
+        },
+        "claims": {
+          "minItems": 1,
+          "type": "array"
+        },
+        "decision_claim_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "evidence": {
+          "type": "array"
+        },
+        "goal": {
+          "required": [
+            "id",
+            "text"
+          ],
+          "type": "object"
+        },
+        "headline_claim_id": {
+          "type": "string"
+        },
+        "measurements": {
+          "type": "array"
+        },
+        "record_version": {
+          "const": "ARC-CEB-1.0"
+        },
+        "scopes": {
+          "minItems": 1,
+          "type": "array"
+        },
+        "terms": {
+          "type": "array"
+        },
+        "tests": {
+          "type": "array"
+        }
+      },
+      "required": [
+        "record_version",
+        "case_id",
+        "answer_sha256",
+        "goal",
+        "headline_claim_id",
+        "decision_claim_id",
+        "claims",
+        "terms",
+        "evidence",
+        "tests",
+        "measurements",
+        "scopes",
+        "bridges"
+      ],
+      "type": "object"
+    },
+    "fatality_key": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "suite_version": {
+      "const": "ARC-CEB-CONF-1.0"
+    },
+    "title": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "suite_version",
+    "case_id",
+    "title",
+    "category",
+    "answer_text",
+    "control_record",
+    "fatality_key",
+    "author_notes"
+  ],
+  "title": "ARC-CEB-1.0 Conformance Case",
+  "type": "object"
+}

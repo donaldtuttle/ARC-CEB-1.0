@@ -14,6 +14,12 @@ from zipfile import ZipFile
 ROOT = Path(__file__).resolve().parents[1]
 PACK = Path("skills/arc-ceb")
 BUILDER = Path("scripts/build_claude_skill.py")
+LOCKED = (
+    "locked/case.schema.json",
+    "locked/ARC_CEB_1_0_RULES.md",
+    "locked/SCORER_INSTRUCTIONS.md",
+    "scripts/arc_ceb_enumerator.py",
+)
 
 
 class PackageTests(unittest.TestCase):
@@ -48,9 +54,15 @@ class PackageTests(unittest.TestCase):
         pack = self.repo / PACK
         text = (pack / "SKILL.md").read_text(encoding="utf-8")
         refs = set(re.findall(r"\((references/[-a-z0-9]+\.md)\)", text))
-        self.assertEqual(len(refs), 7)
-        expected = {"arc-ceb/" + p for p in refs | {"agents/openai.yaml", "SKILL.md"}}
-        (pack / "references/local-notes.md").write_text("exclude me", encoding="utf-8")
+        self.assertEqual(refs, {
+            "references/conformance.md", "references/control-record.md",
+            "references/enumeration.md", "references/install.md",
+            "references/r1-r8.md", "references/repo-hygiene.md", "references/scoring.md",
+        })
+        files = refs | {"agents/openai.yaml", "SKILL.md", "scripts/audit.py", *LOCKED}
+        expected = {"arc-ceb/" + p for p in files}
+        for extra in ("references/local-notes.md", "locked/local.json", "scripts/private.py"):
+            (pack / extra).write_text("exclude me", encoding="utf-8")
         self.run_build()
         data = self.archive.read_bytes()
         self.assertEqual(data, self.archive.with_suffix(".skill").read_bytes())
@@ -60,10 +72,27 @@ class PackageTests(unittest.TestCase):
             for name in expected:
                 self.assertEqual(archive.read(name), (ROOT / "skills" / name).read_bytes())
         # Rebuilding after a checkout with different timestamps yields the same bytes.
-        os.utime(pack / "SKILL.md", (1000000000, 1000000000))
+        for relative in files:
+            os.utime(pack / relative, (1000000000, 1000000000))
         self.archive.unlink()
         self.run_build()
         self.assertEqual(data, self.archive.read_bytes())
+        self.assertEqual(data, self.archive.with_suffix(".skill").read_bytes())
+
+    def test_locked_bytes_rejected_if_changed(self):
+        for relative in LOCKED:
+            with self.subTest(relative=relative):
+                path = self.repo / PACK / relative
+                # A single extra newline leaves the content usable but breaks the lock.
+                original = path.read_bytes()
+                path.write_bytes(original + b"\n")
+                result = self.run_build(check=False)
+                path.write_bytes(original)
+                self.assertNotEqual(result.returncode, 0)
+                self.assertIn(b"SHA-256", result.stderr)
+                self.assertIn(path.name.encode(), result.stderr)
+                self.assertFalse(self.archive.exists())
+                self.assertFalse(self.archive.with_suffix(".skill").exists())
 
     def test_missing_reference_rejected(self):
         (self.repo / PACK / "references/scoring.md").unlink()

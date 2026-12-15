@@ -17,9 +17,9 @@ The current release is **locked but not executed**. The conformance suite, score
 |---|---|---|
 | [ChatGPT](skills/arc-ceb/references/install.md#chatgpt-and-codex) (OpenAI) | Open [Skills](https://chatgpt.com/skills) → **Add** to upload the pack or create it from the extracted files. | Type `@` and choose **ARC-CEB-1.0**. In Codex, use `$arc-ceb`. |
 | [Claude](skills/arc-ceb/references/install.md#claude) (Anthropic) | [Build the ZIP](#build-the-skill-archive), then open [Plugins](https://claude.ai/plugins) → **Add → Upload plugin**. | Enable ARC-CEB and ask for it by name. In Claude Code, use `/arc-ceb`. |
-| [Grok](skills/arc-ceb/references/install.md#grok) (xAI) | Create a [Grok skill](https://grok.com/skills) from the instructions and references, or copy the folder into `~/.grok/skills/` for Grok Build. | Ask for ARC-CEB by name. In Grok Build, use `/arc-ceb`. |
+| [Grok](skills/arc-ceb/references/install.md#grok) (xAI) | Create a [Grok skill](https://grok.com/skills) from the full pack, or copy the folder into `~/.grok/skills/` for Grok Build. | Ask for ARC-CEB by name. In Grok Build, use `/arc-ceb`. |
 
-The [installation guide](skills/arc-ceb/references/install.md) covers web uploads, local folders and a quick check for missing references. Account permissions and supported upload formats vary by platform.
+The [installation guide](skills/arc-ceb/references/install.md) covers web uploads, local folders and a reference check. For an executable audit, use a host with access to the full folder and Python 3.9 or newer. A chat attachment by itself only supplies text. Host permissions vary.
 
 ### Build the skill archive
 
@@ -29,7 +29,7 @@ The [installation guide](skills/arc-ceb/references/install.md) covers web upload
 python scripts/build_claude_skill.py
 ```
 
-Upload **`dist/arc-ceb.zip`** to Claude. The builder also writes the same bytes to `dist/arc-ceb.skill`. Each contains one `arc-ceb/` folder with `SKILL.md`, `agents/openai.yaml` and all seven reference files. For a local install, copy [that folder](skills/arc-ceb/) directly.
+Upload **`dist/arc-ceb.zip`** to Claude. The builder also writes the same bytes to `dist/arc-ceb.skill`. Each contains one `arc-ceb/` folder with 14 files including the seven references, original case schema, executable rules, scorer instructions, reference enumerator and single-case runner. For a local install, copy [that folder](skills/arc-ceb/) directly.
 
 **Keep the research files separate.** The [locked release](#download-the-locked-release) contains the conformance suite and blind scorer packet. Never give the repository, case matrix or agent skill to blind scorers. Use only the designated scorer packet for blind scoring.
 
@@ -66,9 +66,11 @@ Keep expected case answers away from anyone assigned to blind scoring.
 
 The [root SKILL.md](SKILL.md) describes the public contract. The [portable copy](skills/arc-ceb/SKILL.md) resolves its links within the installed folder. Both describe the same protocol. Keep the folder name `arc-ceb` so it matches the skill name.
 
-The skill guides an assistant through the R1–R8 rules. It does not implement `Enum_CEB_1`, execute the locked suite or establish conformance. See [what the skill covers](docs/agent-skill.md).
+For one report, ask ARC-CEB to check the conclusion, run enumeration and score the frozen candidates in a separate pass. The assistant maps the prose into a draft. The [runner](skills/arc-ceb/scripts/audit.py) freezes that mapping and runs the original reference generator. A scorer supplies judgments and the runner applies the decision rule. An arithmetic check remains a separate task.
 
-To verify the archive layout, file contents and descriptions offline, run the [packaging tests](tests/test_skill_package.py).
+See [the single-case walkthrough](docs/agent-skill.md) for a runnable example and the provenance of all four pinned inputs. The 24-case study remains locked and unexecuted.
+
+Run the [packaging tests](tests/test_skill_package.py) and [single-case checks](tests/test_live_audit.py) offline with the standard library.
 
 ```sh
 python -m unittest discover -s tests -v
@@ -233,7 +235,7 @@ It would **not** establish that:
 |---|---|
 | [`README.md`](README.md) | Plain-language front door, status, downloads, and execution path |
 | [`SKILL.md`](SKILL.md) | Agent skill contract: freeze, enumerate R1–R8, hash |
-| [`skills/arc-ceb/`](skills/arc-ceb/) | Portable skill with seven reference files and OpenAI metadata |
+| [`skills/arc-ceb/`](skills/arc-ceb/) | Portable skill with seven references, pinned inputs and a Python runner |
 | [`scripts/build_claude_skill.py`](scripts/build_claude_skill.py) | Build the installable skill ZIP |
 | [`tests/test_skill_package.py`](tests/test_skill_package.py) | Offline checks for packaging only |
 | [`docs/ARC-CEB-1.0-SPEC.md`](docs/ARC-CEB-1.0-SPEC.md) | Protocol specification and deterministic boundary |

@@ -1,59 +1,44 @@
-# Enumeration
+# Run one audit
 
-`Enum_CEB_1` is a pure function.
+Use Python 3.9+ with the standard library. Locate [audit.py](../scripts/audit.py)
+relative to this skill. Work in a separate, empty directory per case. Use
+an absolute path for the runner if the skill directory is read-only.
+Use UTF-8 files and keep intermediate files private to the user's task.
 
-```
-identical record bytes + identical generator version
-                         ↓
-identical ordered candidate list + identical candidate-set hash
-```
+## Controller and enumerator pass
 
-## Procedure
+1. Read [control-record.md](control-record.md) and prepare `draft.json`.
+   Use a neutral local case ID outside the reserved `ARC24-` namespace.
+2. Run each command in order. Stop on any nonzero exit. The examples assume
+   the working directory is the skill folder. Adjust the runner path if needed.
 
-1. Read the frozen ARC Control Record. Refuse to start if it is not frozen.
-2. Extract R₀ and close the backward dependency boundary.
-3. Walk R1–R8 over that boundary using the locked trigger predicates.
-4. Collapse trigger codes that share target + class into one candidate.
-5. Serialize the ordered CandidateSet canonically.
-6. Hash with SHA-256.
-7. Stop. Do not score in the same pass unless the user explicitly switches
-   to Scorer mode on the frozen object.
-
-## Candidate object (minimum)
-
-```
-id
-class          ∈ {R1…R8}
-target_id
-trigger_codes  (one or more locked codes)
-statement      (locked template; do not free-write)
+```sh
+python3 -I -B scripts/audit.py freeze draft.json > frozen.json
+python3 -I -B scripts/audit.py enumerate frozen.json > packet.json
+python3 -I -B scripts/audit.py handoff frozen.json packet.json > handoff.json
 ```
 
-If statement templates are not loaded: `UNDEFINED in this document: statement templates`.
+3. Preserve `frozen.json` and `packet.json`. Read the emitted candidates and
+   map their target IDs to the exact claims. Report failed input checks as
+   invalid records. Never interpret a failed call as a stop or a clean case.
+4. Stop here for enumeration-only requests. For a requested decision, follow
+   the separate [scoring pass](scoring.md). Keep judgments out of enumeration.
 
-## Hashing
+## Reproducibility
 
-Hash the canonical serialization of the CandidateSet, not a pretty-printed
-JSON dump, not Markdown, not a summary. Record:
+The runner verifies all four source pins before use, including the
+[reference implementation](../scripts/arc_ceb_enumerator.py). It calls
+`validate_record`, `enumerate_residuals` and `candidate_set_hash` directly.
+It preserves the reference candidate fields, order and statement templates.
+See [sections 12–15](../locked/ARC_CEB_1_0_RULES.md) for their definitions.
 
-- `record_hash` — SHA-256 of frozen record bytes
-- `candidate_set_hash` — SHA-256 of canonical candidate serialization
-- `generator_version` — pinned string
+The answer hash covers the original UTF-8 text. The local record hash
+covers the reference canonical JSON of the control record. The candidate
+hash covers only the canonical ordered candidate array. The generator
+identifier is the SHA-256 of the original Python file. Record hashes bind
+a particular mapping. A matching candidate hash alone cannot prove the
+input was identical. Store both hashes separately for comparisons.
 
-Divergent hashes on identical bytes fail H1.
-
-## Order
-
-Order is a protocol rule. Do not sort by interestingness, severity, or
-prose position unless the locked generator specifies that rule.
-
-## Pedagogical demo
-
-The studio walkthrough is labeled:
-
-```
-PEDAGOGICAL_DEMO_NOT_ENUM_CEB_1
-```
-
-Never report a demo hash as a conformance hash. Never substitute demo
-fixtures for the frozen 24-case suite.
+The controller replays the frozen enumeration before handoff and before tally.
+A scorer only needs the handoff and anchors. Any observations outside the
+closed boundary stay separate and cannot change the candidate set.
