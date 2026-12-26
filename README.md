@@ -1,5 +1,6 @@
 # ARC-CEB-1.0
 
+[![skills.sh](https://skills.sh/b/donaldtuttle/ARC-CEB-1.0)](https://skills.sh/donaldtuttle/arc-ceb-1.0)
 [![Release v1.0](https://img.shields.io/badge/release-v1.0-2563EB)](https://github.com/donaldtuttle/ARC-CEB-1.0/releases/tag/v1.0-LOCKED_NOT_EXECUTED)
 ![Status: locked not executed](https://img.shields.io/badge/status-LOCKED__NOT__EXECUTED-B45309)
 ![Conformance suite: 24 cases](https://img.shields.io/badge/conformance-24%20frozen%20cases-0F766E)
