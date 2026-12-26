@@ -20,7 +20,9 @@ From your agent project directory, run:
 npx skills add https://github.com/donaldtuttle/ARC-CEB-1.0/tree/main/skills/arc-ceb --skill arc-ceb
 ```
 
-Installs the portable package with its locked inputs and internal references, rather than the root contract. The study remains **LOCKED_NOT_EXECUTED**; installation is not a conformance run. Keep blind scorers isolated.
+The repository URL and the explicit folder URL both select the [14-file portable skill](skills/arc-ceb/references/install.md). The study remains **LOCKED_NOT_EXECUTED**.
+
+**Upgrading an older installation?** If the installed skill contains `docs/CASE_MATRIX.md` or the project lock records `SKILL.md` at the root, reinstall with the command above and start a fresh session. Verify that the lock points to `skills/arc-ceb/SKILL.md` and that the installed folder contains only the 14 listed files. For blind scoring, use the designated scorer packet in an isolated session with no access to this skill or repository.
 
 ## Install ARC-CEB
 
@@ -75,7 +77,7 @@ Keep expected case answers away from anyone assigned to blind scoring.
 
 ## Agent skill
 
-The [root SKILL.md](SKILL.md) describes the public contract. The [portable copy](skills/arc-ceb/SKILL.md) resolves its links within the installed folder. Both describe the same protocol. Keep the folder name `arc-ceb` so it matches the skill name.
+The [public contract](AGENT_CONTRACT.md) was previously named `SKILL.md` at the repository root. The [portable skill](skills/arc-ceb/SKILL.md) is the sole installation entry point and resolves its links within the installed folder. Both describe the same protocol. Keep the folder name `arc-ceb` so it matches the skill name.
 
 For one report, ask ARC-CEB to check the conclusion, run enumeration and score the frozen candidates in a separate pass. The assistant maps the prose into a draft. The [runner](skills/arc-ceb/scripts/audit.py) freezes that mapping and runs the original reference generator. A scorer supplies judgments and the runner applies the decision rule. An arithmetic check remains a separate task.
 
@@ -245,7 +247,7 @@ It would **not** establish that:
 | Path | Purpose |
 |---|---|
 | [`README.md`](README.md) | Plain-language front door, status, downloads, and execution path |
-| [`SKILL.md`](SKILL.md) | Agent skill contract: freeze, enumerate R1–R8, hash |
+| [`AGENT_CONTRACT.md`](AGENT_CONTRACT.md) | Agent skill contract: freeze, enumerate R1–R8, hash |
 | [`skills/arc-ceb/`](skills/arc-ceb/) | Portable skill with seven references, pinned inputs and a Python runner |
 | [`scripts/build_claude_skill.py`](scripts/build_claude_skill.py) | Build the installable skill ZIP |
 | [`tests/test_skill_package.py`](tests/test_skill_package.py) | Offline checks for packaging only |

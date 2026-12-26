@@ -1,6 +1,6 @@
 # Run a single ARC-CEB audit
 
-Use the [portable folder](../skills/arc-ceb/) in a Python-capable host such as Claude with code execution enabled. The [root contract](../SKILL.md) uses repository paths. The [portable copy](../skills/arc-ceb/SKILL.md) uses the installed paths.
+Use the [portable folder](../skills/arc-ceb/) in a Python-capable host such as Claude with code execution enabled. The [root contract](../AGENT_CONTRACT.md) uses repository paths. The [portable copy](../skills/arc-ceb/SKILL.md) uses the installed paths.
 
 ## What is automated
 

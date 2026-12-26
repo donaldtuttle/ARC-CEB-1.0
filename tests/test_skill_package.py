@@ -25,7 +25,7 @@ LOCKED = (
 class PackageTests(unittest.TestCase):
     def test_descriptions(self):
         descriptions = []
-        for path in (ROOT / "SKILL.md", ROOT / PACK / "SKILL.md"):
+        for path in (ROOT / "AGENT_CONTRACT.md", ROOT / PACK / "SKILL.md"):
             header = path.read_text(encoding="utf-8").split("\n---\n", 1)[0]
             self.assertIn("name: arc-ceb", header.splitlines())
             # Both descriptions use one JSON-quoted string in YAML.
@@ -49,6 +49,22 @@ class PackageTests(unittest.TestCase):
     def run_build(self, check=True):
         return subprocess.run([sys.executable, str(self.repo / BUILDER)],
                               cwd=self.repo / "skills", capture_output=True, check=check)
+
+    def test_cli_discovery_and_payload(self):
+        # The CLI gives a root SKILL.md priority and copies its whole directory.
+        self.assertFalse(any(p.name.lower() == "skill.md" for p in ROOT.iterdir()))
+        self.run_build()
+        with ZipFile(self.archive) as archive:
+            expected = set(archive.namelist())
+        skill = ROOT / PACK
+        actual = set()
+        for path in skill.rglob("*"):
+            if "__pycache__" in path.relative_to(skill).parts:
+                continue
+            self.assertFalse(path.is_symlink(), path)
+            if path.is_file():
+                actual.add(path.relative_to(skill.parent).as_posix())
+        self.assertEqual(actual, expected)
 
     def test_contents_and_repeatability(self):
         pack = self.repo / PACK
