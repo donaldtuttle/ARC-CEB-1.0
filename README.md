@@ -11,6 +11,16 @@ When two reviewers disagree, did they find different problems, or did they judge
 
 The current release is **locked but not executed**. The conformance suite, scorer packet and preregistration are frozen. Independent replication and scorer runs remain pending. No final ARC conformance claim has been made.
 
+## Install the agent skill with skills.sh
+
+From your agent project directory, run:
+
+```sh
+npx skills add https://github.com/donaldtuttle/ARC-CEB-1.0/tree/main/skills/arc-ceb --skill arc-ceb
+```
+
+Installs the portable package with its locked inputs and internal references, rather than the root contract. The study remains **LOCKED_NOT_EXECUTED**; installation is not a conformance run. Keep blind scorers isolated.
+
 ## Install ARC-CEB
 
 | Platform | Install | Run it |
